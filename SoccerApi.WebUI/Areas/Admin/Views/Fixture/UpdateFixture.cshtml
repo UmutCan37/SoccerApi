@@ -1,0 +1,84 @@
+﻿@model SoccerApi.DtoLayer.Dtos.FixtureDto.UpdateFixtureDto
+@{
+    ViewData["Title"] = "Maç Güncelle";
+}
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-title">
+            <div class="title-ico" style="background:rgba(255,193,7,.1);color:var(--yellow)">
+                <i class="bi bi-pencil-fill"></i>
+            </div>
+            Maç & Skor Güncelle
+        </div>
+    </div>
+    <div class="section-body">
+        <form asp-area="Admin" asp-controller="Fixture" asp-action="UpdateFixture" method="post">
+            <input asp-for="FixtureId" type="hidden" />
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <label class="form-label" style="color:var(--green)">⚽ Ev Sahibi Takım ID</label>
+                    <input asp-for="HomeTeamId" type="number" class="form-control" style="border-color:rgba(0,230,118,.2)" />
+                </div>
+                <div class="col-md-2 d-flex align-items-end justify-content-center">
+                    <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--t3);padding-bottom:11px">VS</div>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label" style="color:var(--blue)">✈ Deplasman Takım ID</label>
+                    <input asp-for="AwayTeamId" type="number" class="form-control" style="border-color:rgba(41,121,255,.2)" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Hafta ID</label>
+                    <input asp-for="WeekId" type="number" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tarih & Saat</label>
+                    <input asp-for="MatchDate" type="datetime-local" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Durum</label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="0">↗ Oynanmadı</option>
+                        <option value="1">🔴 Devam Ediyor</option>
+                        <option value="2">✓ Tamamlandı</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Stadyum</label>
+                    <input asp-for="StadiumName" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Görsel URL</label>
+                    <input asp-for="ImageUrl" class="form-control" />
+                </div>
+                <div class="col-12" style="height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);margin:4px 0"></div>
+                <div class="col-md-6">
+                    <label class="form-label" style="color:var(--yellow)">🕐 İlk Yarı Skoru</label>
+                    <div style="display:flex;align-items:center;gap:12px">
+                        <input asp-for="HomeScoreHT" type="number" class="form-control" placeholder="0" min="0" style="width:72px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;border-color:rgba(255,193,7,.2)" />
+                        <span style="font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--t3)">—</span>
+                        <input asp-for="AwayScoreHT" type="number" class="form-control" placeholder="0" min="0" style="width:72px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;border-color:rgba(255,193,7,.2)" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" style="color:var(--green)">🏁 Maç Sonu Skoru</label>
+                    <div style="display:flex;align-items:center;gap:12px">
+                        <input asp-for="HomeScoreFT" type="number" class="form-control" placeholder="0" min="0" style="width:72px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;border-color:rgba(0,230,118,.2)" />
+                        <span style="font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--t3)">—</span>
+                        <input asp-for="AwayScoreFT" type="number" class="form-control" placeholder="0" min="0" style="width:72px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;border-color:rgba(0,230,118,.2)" />
+                    </div>
+                </div>
+                <div class="col-12 d-flex gap-3 mt-2">
+                    <button type="submit"
+                            style="height:42px;padding:0 22px;border-radius:10px;border:none;background:linear-gradient(135deg,#00e676,#00bfa5);color:#000;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+                        <i class="bi bi-check-lg"></i> Güncelle
+                    </button>
+                    <a asp-area="Admin" asp-controller="Fixture" asp-action="Index"
+                       style="height:42px;padding:0 22px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--t1);border:1px solid rgba(255,255,255,.1);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+                        <i class="bi bi-x-lg"></i> İptal
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

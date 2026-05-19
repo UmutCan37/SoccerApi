@@ -1,0 +1,55 @@
+﻿@model SoccerApi.DtoLayer.Dtos.TeamDto.CreateTeamDto
+@{
+    ViewData["Title"] = "Takım Ekle";
+}
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-title">
+            <div class="title-ico" style="background:rgba(41,121,255,.1);color:var(--blue)">
+                <i class="bi bi-plus-circle-fill"></i>
+            </div>
+            Yeni Takım Ekle
+        </div>
+    </div>
+    <div class="section-body">
+        <form asp-area="Admin" asp-controller="Team" asp-action="CreateTeam" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Takım Adı</label>
+                    <input asp-for="Name" class="form-control" placeholder="Arsenal FC" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Kısa Ad</label>
+                    <input asp-for="ShortName" class="form-control" placeholder="ARS" maxlength="3" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Kuruluş Yılı</label>
+                    <input asp-for="Founded" type="number" class="form-control" placeholder="1886" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Stadyum</label>
+                    <input asp-for="StadiumName" class="form-control" placeholder="Emirates Stadium" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Şehir</label>
+                    <input asp-for="City" class="form-control" placeholder="London" />
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Logo URL</label>
+                    <input asp-for="LogoUrl" class="form-control" placeholder="https://..." />
+                </div>
+                <div class="col-12 d-flex gap-3 mt-2">
+                    <button type="submit"
+                            style="height:42px;padding:0 22px;border-radius:10px;border:none;background:linear-gradient(135deg,#2979ff,#1565c0);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+                        <i class="bi bi-check-lg"></i> Takım Ekle
+                    </button>
+                    <a asp-area="Admin" asp-controller="Team" asp-action="Index"
+                       style="height:42px;padding:0 22px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--t1);border:1px solid rgba(255,255,255,.1);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+                        <i class="bi bi-x-lg"></i> İptal
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

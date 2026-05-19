@@ -1,0 +1,71 @@
+﻿@model List<SoccerApi.DtoLayer.Dtos.PlayerDto.ResultPlayerDto>
+@{
+    ViewData["Title"] = "Oyuncular";
+}
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-title">
+            <div class="title-ico" style="background:rgba(200,80,192,.1);color:var(--purple)">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            Oyuncu Listesi
+        </div>
+        <a asp-area="Admin" asp-controller="Player" asp-action="CreatePlayer"
+           style="height:42px;padding:0 22px;border-radius:10px;background:linear-gradient(135deg,#c850c0,#7b1fa2);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+            <i class="bi bi-plus-lg"></i> Oyuncu Ekle
+        </a>
+    </div>
+    <table class="gz-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Oyuncu</th>
+                <th>Takım</th>
+                <th>Mevki</th>
+                <th>Forma No</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var player in Model)
+            {
+                <tr>
+                    <td><span style="color:var(--t3);font-family:var(--fd)">#@player.PlayerId</span></td>
+                    <td><b>@player.FullName</b></td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:8px">
+                            <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,rgba(41,121,255,.2),rgba(0,230,118,.1));border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:800;flex-shrink:0">
+                                @(player.TeamName?.Length >= 3 ? player.TeamName.Substring(0, 3).ToUpper() : player.TeamName)
+                            </div>
+                            @player.TeamName
+                        </div>
+                    </td>
+                    <td>
+                        @{
+                            string mevkiStyle = "";
+                            string mevkiKisa = "";
+                            if (player.Position == "Goalkeeper") { mevkiStyle = "background:rgba(255,214,0,.1);color:var(--gold)"; mevkiKisa = "GK"; }
+                            else if (player.Position == "Defender") { mevkiStyle = "background:rgba(41,121,255,.1);color:var(--blue)"; mevkiKisa = "DEF"; }
+                            else if (player.Position == "Midfielder") { mevkiStyle = "background:rgba(0,230,118,.1);color:var(--green)"; mevkiKisa = "MID"; }
+                            else if (player.Position == "Forward") { mevkiStyle = "background:rgba(255,23,68,.1);color:var(--live)"; mevkiKisa = "FWD"; }
+                            else { mevkiStyle = "background:rgba(255,255,255,.1);color:var(--t2)"; mevkiKisa = player.Position; }
+                        }
+                        <span style="@mevkiStyle;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px">@mevkiKisa</span>
+                    </td>
+                    <td><span style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--t2)">@player.ShirtNumber</span></td>
+                    <td>
+                        <div class="act-btns">
+                            <a asp-area="Admin" asp-controller="Player" asp-action="UpdatePlayer" asp-route-id="@player.PlayerId" class="act-btn edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-area="Admin" asp-controller="Player" asp-action="DeletePlayer" asp-route-id="@player.PlayerId" class="act-btn del">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,60 @@
+﻿@model List<SoccerApi.DtoLayer.Dtos.SeasonDto.ResultSeasonDto>
+@{
+    ViewData["Title"] = "Sezonlar";
+}
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-title">
+            <div class="title-ico" style="background:rgba(255,214,0,.1);color:var(--gold)">
+                <i class="bi bi-trophy-fill"></i>
+            </div>
+            Sezon Listesi
+        </div>
+        <a asp-area="Admin" asp-controller="Season" asp-action="CreateSeason"
+           style="height:42px;padding:0 22px;border-radius:10px;background:linear-gradient(135deg,#00e676,#00bfa5);color:#000;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+            <i class="bi bi-plus-lg"></i> Sezon Ekle
+        </a>
+    </div>
+    <table class="gz-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Sezon</th>
+                <th>Yıl</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var season in Model)
+            {
+                <tr>
+                    <td><span style="color:var(--t3);font-family:var(--fd)">#@season.SeasonId</span></td>
+                    <td><b>@season.Name</b></td>
+                    <td style="color:var(--t2)">@season.Year</td>
+                    <td>
+                        @if (season.IsActive)
+                        {
+                            <span class="sbadge sb-completed">★ Aktif</span>
+                        }
+                        else
+                        {
+                            <span class="sbadge sb-upcoming">Pasif</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="act-btns">
+                            <a asp-area="Admin" asp-controller="Season" asp-action="UpdateSeason" asp-route-id="@season.SeasonId" class="act-btn edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-area="Admin" asp-controller="Season" asp-action="DeleteSeason" asp-route-id="@season.SeasonId" class="act-btn del">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,64 @@
+﻿@model List<SoccerApi.DtoLayer.Dtos.TeamDto.ResultTeamDto>
+@{
+    ViewData["Title"] = "Takımlar";
+}
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-title">
+            <div class="title-ico" style="background:rgba(41,121,255,.1);color:var(--blue)">
+                <i class="bi bi-shield-fill"></i>
+            </div>
+            Premier League Takımları
+        </div>
+        <a asp-area="Admin" asp-controller="Team" asp-action="CreateTeam"
+           style="height:42px;padding:0 22px;border-radius:10px;background:linear-gradient(135deg,#00e676,#00bfa5);color:#000;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+            <i class="bi bi-plus-lg"></i> Takım Ekle
+        </a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:20px">
+        @foreach (var team in Model)
+        {
+            <div style="background:linear-gradient(135deg,rgba(13,21,37,.9),rgba(11,18,32,.9));border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px;transition:all .25s;position:relative;overflow:hidden;">
+                <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--green))"></div>
+                <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+                    <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,rgba(41,121,255,.2),rgba(0,230,118,.1));border:2px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;flex-shrink:0">
+                        @if (!string.IsNullOrEmpty(team.LogoUrl))
+                        {
+                            <img src="@team.LogoUrl" style="width:100%;height:100%;object-fit:contain;padding:6px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                            <span style="display:none">@team.ShortName</span>
+                        }
+                        else
+                        {
+                            @team.ShortName
+                        }
+                    </div>
+                    <div>
+                        <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800">@team.Name</div>
+                        <div style="font-size:12px;color:var(--t3)">@team.City</div>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+                    <div style="background:rgba(41,121,255,.06);border:1px solid rgba(41,121,255,.12);border-radius:10px;padding:10px;text-align:center">
+                        <div style="font-size:11px;color:var(--t3);margin-bottom:4px">Stadyum</div>
+                        <div style="font-size:12px;font-weight:600;color:var(--t2)">@team.StadiumName</div>
+                    </div>
+                    <div style="background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.12);border-radius:10px;padding:10px;text-align:center">
+                        <div style="font-size:11px;color:var(--t3);margin-bottom:4px">Kuruluş</div>
+                        <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--green)">@team.Founded</div>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px">
+                    <a asp-area="Admin" asp-controller="Team" asp-action="UpdateTeam" asp-route-id="@team.TeamId"
+                       style="flex:1;height:36px;border-radius:8px;background:rgba(41,121,255,.1);border:1px solid rgba(41,121,255,.2);color:var(--blue);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;">
+                        <i class="bi bi-pencil"></i> Düzenle
+                    </a>
+                    <a asp-area="Admin" asp-controller="Team" asp-action="DeleteTeam" asp-route-id="@team.TeamId"
+                       style="flex:1;height:36px;border-radius:8px;background:rgba(255,23,68,.1);border:1px solid rgba(255,23,68,.2);color:var(--live);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;">
+                        <i class="bi bi-trash"></i> Sil
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

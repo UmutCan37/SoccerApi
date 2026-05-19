@@ -1,0 +1,54 @@
+﻿@model List<SoccerApi.DtoLayer.Dtos.WeekDto.ResultWeekDto>
+@{
+    ViewData["Title"] = "Haftalar";
+}
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-title">
+            <div class="title-ico" style="background:rgba(41,121,255,.1);color:var(--blue)">
+                <i class="bi bi-calendar-week-fill"></i>
+            </div>
+            Hafta Listesi
+        </div>
+        <a asp-area="Admin" asp-controller="Week" asp-action="CreateWeek"
+           style="height:42px;padding:0 22px;border-radius:10px;background:linear-gradient(135deg,#00e676,#00bfa5);color:#000;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+            <i class="bi bi-plus-lg"></i> Hafta Ekle
+        </a>
+    </div>
+    <table class="gz-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Hafta No</th>
+                <th>Sezon</th>
+                <th>Başlangıç</th>
+                <th>Bitiş</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var week in Model)
+            {
+                <tr>
+                    <td><span style="color:var(--t3);font-family:var(--fd)">#@week.WeekId</span></td>
+                    <td><b>Hafta @week.WeekNumber</b></td>
+                    <td style="color:var(--t2)">@week.SeasonName</td>
+                    <td style="color:var(--t2)">@week.StartDate.ToString("dd MMM yyyy")</td>
+                    <td style="color:var(--t2)">@week.EndDate.ToString("dd MMM yyyy")</td>
+                    <td>
+                        <div class="act-btns">
+                            <a asp-area="Admin" asp-controller="Week" asp-action="UpdateWeek" asp-route-id="@week.WeekId" class="act-btn edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-area="Admin" asp-controller="Week" asp-action="DeleteWeek" asp-route-id="@week.WeekId" class="act-btn del">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

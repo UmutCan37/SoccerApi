@@ -1,0 +1,71 @@
+﻿@model List<SoccerApi.DtoLayer.Dtos.MatchEventDto.ResultMatchEventDto>
+@{
+    ViewData["Title"] = "Maç Olayları";
+}
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-title">
+            <div class="title-ico" style="background:rgba(255,109,0,.1);color:var(--orange)">
+                <i class="bi bi-lightning-fill"></i>
+            </div>
+            Maç Olayları
+        </div>
+        <a asp-area="Admin" asp-controller="MatchEvent" asp-action="CreateMatchEvent"
+           style="height:42px;padding:0 22px;border-radius:10px;background:linear-gradient(135deg,#ff6d00,#e65100);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+            <i class="bi bi-plus-lg"></i> Olay Ekle
+        </a>
+    </div>
+    <table class="gz-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Maç</th>
+                <th>Oyuncu</th>
+                <th>Dakika</th>
+                <th>Olay</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ev in Model)
+            {
+                <tr>
+                    <td><span style="color:var(--t3);font-family:var(--fd)">#@ev.MatchEventId</span></td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:6px">
+                            <span style="font-weight:700">@ev.HomeTeamName</span>
+                            <span style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;color:var(--t3)">vs</span>
+                            <span style="color:var(--t2)">@ev.AwayTeamName</span>
+                        </div>
+                    </td>
+                    <td><b>@ev.PlayerName</b></td>
+                    <td>
+                        <span style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--green)">@ev.Minute'</span>
+                    </td>
+                    <td>
+                        @{
+                            string evStyle = "";
+                            string evText = "";
+                            if ((int)ev.EventType == 0) { evStyle = "background:rgba(0,230,118,.1);color:var(--green);border:1px solid rgba(0,230,118,.2)"; evText = "⚽ Gol"; }
+                            else if ((int)ev.EventType == 1) { evStyle = "background:rgba(255,193,7,.1);color:var(--yellow);border:1px solid rgba(255,193,7,.2)"; evText = "🟨 Sarı Kart"; }
+                            else if ((int)ev.EventType == 2) { evStyle = "background:rgba(255,23,68,.1);color:var(--live);border:1px solid rgba(255,23,68,.2)"; evText = "🟥 Kırmızı Kart"; }
+                            else { evStyle = "background:rgba(41,121,255,.1);color:var(--blue);border:1px solid rgba(41,121,255,.2)"; evText = "🔄 Değişiklik"; }
+                        }
+                        <span style="@evStyle;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;display:inline-flex;align-items:center;gap:6px">@evText</span>
+                    </td>
+                    <td>
+                        <div class="act-btns">
+                            <a asp-area="Admin" asp-controller="MatchEvent" asp-action="UpdateMatchEvent" asp-route-id="@ev.MatchEventId" class="act-btn edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-area="Admin" asp-controller="MatchEvent" asp-action="DeleteMatchEvent" asp-route-id="@ev.MatchEventId" class="act-btn del">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

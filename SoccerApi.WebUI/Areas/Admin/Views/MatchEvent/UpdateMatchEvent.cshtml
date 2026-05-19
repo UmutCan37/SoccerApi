@@ -1,0 +1,75 @@
+﻿@model SoccerApi.DtoLayer.Dtos.MatchEventDto.UpdateMatchEventDto
+@{
+    ViewData["Title"] = "Olay Güncelle";
+}
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-title">
+            <div class="title-ico" style="background:rgba(255,109,0,.1);color:var(--orange)">
+                <i class="bi bi-pencil-fill"></i>
+            </div>
+            Maç Olayı Güncelle
+        </div>
+    </div>
+    <div class="section-body">
+        <form asp-area="Admin" asp-controller="MatchEvent" asp-action="UpdateMatchEvent" method="post">
+            <input asp-for="MatchEventId" type="hidden" />
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Maç Seç</label>
+                    <select asp-for="FixtureId" class="form-select">
+                        <option value="">Maç seç...</option>
+                        @if (ViewBag.Fixtures != null)
+                        {
+                            foreach (var fixture in ViewBag.Fixtures)
+                            {
+                                <option value="@fixture.FixtureId">
+                                    #@fixture.FixtureId — @fixture.HomeTeamName vs @fixture.AwayTeamName
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Oyuncu Seç</label>
+                    <select asp-for="PlayerId" class="form-select">
+                        <option value="">Oyuncu seç...</option>
+                        @if (ViewBag.Players != null)
+                        {
+                            foreach (var player in ViewBag.Players)
+                            {
+                                <option value="@player.PlayerId">
+                                    @player.FullName — #@player.ShirtNumber
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Olay Türü</label>
+                    <select asp-for="EventType" class="form-select">
+                        <option value="0">⚽ Gol</option>
+                        <option value="1">🟨 Sarı Kart</option>
+                        <option value="2">🟥 Kırmızı Kart</option>
+                        <option value="3">🔄 Oyuncu Değişikliği</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Dakika</label>
+                    <input asp-for="Minute" type="number" class="form-control" placeholder="23" min="1" max="120" />
+                </div>
+                <div class="col-12 d-flex gap-3 mt-2">
+                    <button type="submit"
+                            style="height:42px;padding:0 22px;border-radius:10px;border:none;background:linear-gradient(135deg,#ff6d00,#e65100);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+                        <i class="bi bi-check-lg"></i> Güncelle
+                    </button>
+                    <a asp-area="Admin" asp-controller="MatchEvent" asp-action="Index"
+                       style="height:42px;padding:0 22px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--t1);border:1px solid rgba(255,255,255,.1);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+                        <i class="bi bi-x-lg"></i> İptal
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

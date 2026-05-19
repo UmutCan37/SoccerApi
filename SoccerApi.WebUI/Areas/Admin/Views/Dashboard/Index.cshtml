@@ -1,0 +1,263 @@
+﻿@using SoccerApi.DtoLayer.Dtos.FixtureDto
+@using SoccerApi.DtoLayer.Dtos.MatchEventDto
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- STAT CARDS -->
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px">
+    <div style="background:linear-gradient(135deg,#0a2218,#0d1e14);border:1px solid rgba(0,230,118,.2);border-radius:20px;padding:22px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:var(--green);filter:blur(30px);opacity:.15"></div>
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(0,230,118,.12);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px">
+            <i class="bi bi-calendar3"></i>
+        </div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--green)">@ViewBag.FixtureCount</div>
+        <div style="font-size:13px;color:var(--t1);margin-top:5px;font-weight:600">Toplam Maç</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:4px">@ViewBag.CompletedCount tamamlandı · @ViewBag.UpcomingCount bekliyor</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#0a1428,#0d1a2e);border:1px solid rgba(41,121,255,.2);border-radius:20px;padding:22px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:var(--blue);filter:blur(30px);opacity:.15"></div>
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(41,121,255,.12);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px">
+            <i class="bi bi-shield-fill"></i>
+        </div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--blue)">@ViewBag.TeamCount</div>
+        <div style="font-size:13px;color:var(--t1);margin-top:5px;font-weight:600">Takım</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:4px">Premier League 2024/25</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#1a1400,#1a1700);border:1px solid rgba(255,214,0,.2);border-radius:20px;padding:22px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:var(--gold);filter:blur(30px);opacity:.15"></div>
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(255,214,0,.12);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px">
+            <i class="bi bi-person-fill"></i>
+        </div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--gold)">@ViewBag.PlayerCount</div>
+        <div style="font-size:13px;color:var(--t1);margin-top:5px;font-weight:600">Oyuncu</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:4px">Takım başına 5 oyuncu</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#1a0a1e,#1a0d1e);border:1px solid rgba(200,80,192,.2);border-radius:20px;padding:22px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:var(--purple);filter:blur(30px);opacity:.15"></div>
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(200,80,192,.12);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px">
+            <i class="bi bi-lightning-fill"></i>
+        </div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--purple)">@ViewBag.EventCount</div>
+        <div style="font-size:13px;color:var(--t1);margin-top:5px;font-weight:600">Maç Olayı</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:4px">Gol, kart, değişiklik</div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <!-- Son Maçlar -->
+        <div class="section" style="margin-bottom:20px">
+            <div class="section-head">
+                <div class="section-title">
+                    <div class="title-ico" style="background:rgba(0,230,118,.1);color:var(--green)">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    Son Maçlar
+                </div>
+                <a asp-area="Admin" asp-controller="Fixture" asp-action="Index"
+                   style="height:34px;padding:0 14px;border-radius:10px;background:transparent;color:var(--green);border:1px solid rgba(0,230,118,.3);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;">
+                    Tümü <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <table class="gz-table">
+                <thead>
+                    <tr>
+                        <th>Ev Sahibi</th>
+                        <th>HT</th>
+                        <th>FT</th>
+                        <th>Deplasman</th>
+                        <th>Tarih</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (ViewBag.LastFixtures != null)
+                    {
+                        foreach (var fixture in (List<ResultFixtureDto>)ViewBag.LastFixtures)
+                        {
+                            <tr>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:8px">
+                                        <div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,rgba(41,121,255,.2),rgba(0,230,118,.1));border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:8px;font-weight:800">
+                                            @(fixture.HomeTeamName?.Length >= 3 ? fixture.HomeTeamName.Substring(0, 3).ToUpper() : fixture.HomeTeamName)
+                                        </div>
+                                        <b>@fixture.HomeTeamName</b>
+                                    </div>
+                                </td>
+                                <td style="color:var(--t3)">
+                                    @(fixture.HomeScoreHT.HasValue ? $"{fixture.HomeScoreHT}–{fixture.AwayScoreHT}" : "—")
+                                </td>
+                                <td>
+                                    @if (fixture.HomeScoreFT.HasValue)
+                                    {
+                                        <b style="color:var(--green)">@fixture.HomeScoreFT–@fixture.AwayScoreFT</b>
+                                    }
+                                    else
+                                    {
+                                        <span style="color:var(--t3)">—</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:8px">
+                                        <div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,rgba(41,121,255,.2),rgba(0,230,118,.1));border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:8px;font-weight:800">
+                                            @(fixture.AwayTeamName?.Length >= 3 ? fixture.AwayTeamName.Substring(0, 3).ToUpper() : fixture.AwayTeamName)
+                                        </div>
+                                        @fixture.AwayTeamName
+                                    </div>
+                                </td>
+                                <td style="color:var(--t2);font-size:12px">@fixture.MatchDate.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    @{
+                                        int status = (int)fixture.Status;
+                                    }
+                                    @if (status == 2)
+                                    {
+                                        <span class="sbadge sb-completed">✓ Bitti</span>
+                                    }
+                                    else if (status == 1)
+                                    {
+                                        <span class="sbadge sb-live">🔴 Canlı</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="sbadge sb-upcoming">↗ Bekliyor</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="6" style="text-align:center;color:var(--t3);padding:20px">Veri bulunamadı</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Son Olaylar -->
+        <div class="section">
+            <div class="section-head">
+                <div class="section-title">
+                    <div class="title-ico" style="background:rgba(255,109,0,.1);color:var(--orange)">
+                        <i class="bi bi-lightning-fill"></i>
+                    </div>
+                    Son Maç Olayları
+                </div>
+                <a asp-area="Admin" asp-controller="MatchEvent" asp-action="Index"
+                   style="height:34px;padding:0 14px;border-radius:10px;background:transparent;color:var(--orange);border:1px solid rgba(255,109,0,.3);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;">
+                    Tümü <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <table class="gz-table">
+                <thead>
+                    <tr>
+                        <th>Maç</th>
+                        <th>Oyuncu</th>
+                        <th>Dakika</th>
+                        <th>Olay</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (ViewBag.LastEvents != null)
+                    {
+                        foreach (var ev in (List<ResultMatchEventDto>)ViewBag.LastEvents)
+                        {
+                            <tr>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:6px">
+                                        <span style="font-weight:700;font-size:13px">@ev.HomeTeamName</span>
+                                        <span style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--t3)">vs</span>
+                                        <span style="color:var(--t2);font-size:13px">@ev.AwayTeamName</span>
+                                    </div>
+                                </td>
+                                <td><b>@ev.PlayerName</b></td>
+                                <td><span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--green)">@ev.Minute'</span></td>
+                                <td>
+                                    @{
+                                        string evStyle = "";
+                                        string evText = "";
+                                        if ((int)ev.EventType == 0) { evStyle = "background:rgba(0,230,118,.1);color:var(--green);border:1px solid rgba(0,230,118,.2)"; evText = "⚽ Gol"; }
+                                        else if ((int)ev.EventType == 1) { evStyle = "background:rgba(255,193,7,.1);color:var(--yellow);border:1px solid rgba(255,193,7,.2)"; evText = "🟨 Sarı Kart"; }
+                                        else if ((int)ev.EventType == 2) { evStyle = "background:rgba(255,23,68,.1);color:var(--live);border:1px solid rgba(255,23,68,.2)"; evText = "🟥 Kırmızı Kart"; }
+                                        else { evStyle = "background:rgba(41,121,255,.1);color:var(--blue);border:1px solid rgba(41,121,255,.2)"; evText = "🔄 Değişiklik"; }
+                                    }
+                                    <span style="@evStyle;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;display:inline-flex;align-items:center;gap:6px">@evText</span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="4" style="text-align:center;color:var(--t3);padding:20px">Veri bulunamadı</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Hızlı İşlemler -->
+        <div class="section" style="margin-bottom:18px">
+            <div class="section-head">
+                <div class="section-title">
+                    <div class="title-ico" style="background:rgba(200,80,192,.1);color:var(--purple)">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    Hızlı İşlemler
+                </div>
+            </div>
+            <div class="section-body">
+                <a asp-area="Admin" asp-controller="Fixture" asp-action="CreateFixture"
+                   style="width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(0,230,118,.2);background:linear-gradient(135deg,rgba(0,230,118,.12),rgba(0,230,118,.04));color:var(--green);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:10px;">
+                    <div style="width:34px;height:34px;border-radius:9px;background:rgba(0,230,118,.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0"><i class="bi bi-plus-circle-fill"></i></div>
+                    <div><div>Maç Ekle</div><div style="font-size:11px;opacity:.6;font-family:'Barlow',sans-serif;font-weight:400">Yeni fixture oluştur</div></div>
+                </a>
+                <a asp-area="Admin" asp-controller="MatchEvent" asp-action="CreateMatchEvent"
+                   style="width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(41,121,255,.2);background:linear-gradient(135deg,rgba(41,121,255,.12),rgba(41,121,255,.04));color:var(--blue);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:10px;">
+                    <div style="width:34px;height:34px;border-radius:9px;background:rgba(41,121,255,.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0"><i class="bi bi-lightning-fill"></i></div>
+                    <div><div>Olay Ekle</div><div style="font-size:11px;opacity:.6;font-family:'Barlow',sans-serif;font-weight:400">Gol, kart, değişiklik</div></div>
+                </a>
+                <a asp-area="Admin" asp-controller="MatchStat" asp-action="CreateMatchStat"
+                   style="width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(200,80,192,.2);background:linear-gradient(135deg,rgba(200,80,192,.12),rgba(200,80,192,.04));color:var(--purple);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:10px;">
+                    <div style="width:34px;height:34px;border-radius:9px;background:rgba(200,80,192,.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0"><i class="bi bi-bar-chart-fill"></i></div>
+                    <div><div>İstatistik Ekle</div><div style="font-size:11px;opacity:.6;font-family:'Barlow',sans-serif;font-weight:400">Maç verisi gir</div></div>
+                </a>
+                <a asp-area="Admin" asp-controller="Player" asp-action="CreatePlayer"
+                   style="width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,109,0,.2);background:linear-gradient(135deg,rgba(255,109,0,.12),rgba(255,109,0,.04));color:var(--orange);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;gap:12px;text-decoration:none;">
+                    <div style="width:34px;height:34px;border-radius:9px;background:rgba(255,109,0,.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0"><i class="bi bi-person-plus-fill"></i></div>
+                    <div><div>Oyuncu Ekle</div><div style="font-size:11px;opacity:.6;font-family:'Barlow',sans-serif;font-weight:400">Kadro güncelle</div></div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Aktif Sezon -->
+        <div class="section">
+            <div class="section-head">
+                <div class="section-title">
+                    <div class="title-ico" style="background:rgba(255,214,0,.1);color:var(--gold)">
+                        <i class="bi bi-trophy-fill"></i>
+                    </div>
+                    Aktif Sezon
+                </div>
+            </div>
+            <div class="section-body">
+                <div style="text-align:center;padding:10px 0">
+                    <div style="font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--gold)">2024/25</div>
+                    <div style="font-size:13px;color:var(--t2);margin-top:4px">Premier League</div>
+                    <div style="margin:16px 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,214,0,.2),transparent)"></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center">
+                        <div style="background:rgba(41,121,255,.06);border:1px solid rgba(41,121,255,.15);border-radius:10px;padding:10px">
+                            <div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--blue)">@ViewBag.CompletedCount</div>
+                            <div style="font-size:11px;color:var(--t3)">Oynanan</div>
+                        </div>
+                        <div style="background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.15);border-radius:10px;padding:10px">
+                            <div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--green)">@ViewBag.UpcomingCount</div>
+                            <div style="font-size:11px;color:var(--t3)">Bekleyen</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

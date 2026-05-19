@@ -1,0 +1,48 @@
+﻿@model SoccerApi.DtoLayer.Dtos.WeekDto.GetByIdWeekDto
+@{
+    ViewData["Title"] = "Hafta Güncelle";
+}
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-title">
+            <div class="title-ico" style="background:rgba(41,121,255,.1);color:var(--blue)">
+                <i class="bi bi-pencil-fill"></i>
+            </div>
+            Hafta Güncelle
+        </div>
+    </div>
+    <div class="section-body">
+        <form asp-area="Admin" asp-controller="Week" asp-action="UpdateWeek" method="post">
+            <input asp-for="WeekId" type="hidden" />
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Sezon ID</label>
+                    <input asp-for="SeasonId" type="number" class="form-control" placeholder="1" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Hafta No</label>
+                    <input asp-for="WeekNumber" type="number" class="form-control" placeholder="1" min="1" max="38" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Başlangıç Tarihi</label>
+                    <input asp-for="StartDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Bitiş Tarihi</label>
+                    <input asp-for="EndDate" type="date" class="form-control" />
+                </div>
+                <div class="col-12 d-flex gap-3 mt-2">
+                    <button type="submit"
+                            style="height:42px;padding:0 22px;border-radius:10px;border:none;background:linear-gradient(135deg,#2979ff,#1565c0);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+                        <i class="bi bi-check-lg"></i> Güncelle
+                    </button>
+                    <a asp-area="Admin" asp-controller="Week" asp-action="Index"
+                       style="height:42px;padding:0 22px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--t1);border:1px solid rgba(255,255,255,.1);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+                        <i class="bi bi-x-lg"></i> İptal
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

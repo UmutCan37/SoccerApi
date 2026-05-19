@@ -1,0 +1,100 @@
+﻿@model List<SoccerApi.DtoLayer.Dtos.FixtureDto.ResultFixtureDto>
+@{
+    ViewData["Title"] = "Maçlar";
+}
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-title">
+            <div class="title-ico" style="background:rgba(0,230,118,.1);color:var(--green)">
+                <i class="bi bi-calendar3"></i>
+            </div>
+            Maç Listesi
+        </div>
+        <a asp-area="Admin" asp-controller="Fixture" asp-action="CreateFixture"
+           style="height:42px;padding:0 22px;border-radius:10px;background:linear-gradient(135deg,#00e676,#00bfa5);color:#000;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+            <i class="bi bi-plus-lg"></i> Maç Ekle
+        </a>
+    </div>
+    <table class="gz-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ev Sahibi</th>
+                <th>HT</th>
+                <th>FT</th>
+                <th>Deplasman</th>
+                <th>Stadyum</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var fixture in Model)
+            {
+                <tr>
+                    <td><span style="color:var(--t3);font-family:var(--fd)">#@fixture.FixtureId</span></td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:8px">
+                            <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,rgba(41,121,255,.2),rgba(0,230,118,.1));border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:800;flex-shrink:0">
+                                @(fixture.HomeTeamName?.Length >= 3 ? fixture.HomeTeamName.Substring(0, 3).ToUpper() : fixture.HomeTeamName)
+                            </div>
+                            <b>@fixture.HomeTeamName</b>
+                        </div>
+                    </td>
+                    <td style="color:var(--t3)">
+                        @(fixture.HomeScoreHT.HasValue ? $"{fixture.HomeScoreHT}–{fixture.AwayScoreHT}" : "—")
+                    </td>
+                    <td>
+                        @if (fixture.HomeScoreFT.HasValue)
+                        {
+                            <b style="color:var(--green)">@fixture.HomeScoreFT–@fixture.AwayScoreFT</b>
+                        }
+                        else
+                        {
+                            <span style="color:var(--t3)">—</span>
+                        }
+                    </td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:8px">
+                            <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,rgba(41,121,255,.2),rgba(0,230,118,.1));border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:800;flex-shrink:0">
+                                @(fixture.AwayTeamName?.Length >= 3 ? fixture.AwayTeamName.Substring(0, 3).ToUpper() : fixture.AwayTeamName)
+                            </div>
+                            @fixture.AwayTeamName
+                        </div>
+                    </td>
+                    <td style="color:var(--t2);font-size:12px">@fixture.StadiumName</td>
+                    <td style="color:var(--t2);font-size:12px">@fixture.MatchDate.ToString("dd MMM yyyy")</td>
+                    <td>
+                        @{
+                            int status = (int)fixture.Status;
+                        }
+                        @if (status == 2)
+                        {
+                            <span class="sbadge sb-completed">✓ Bitti</span>
+                        }
+                        else if (status == 1)
+                        {
+                            <span class="sbadge sb-live">🔴 Canlı</span>
+                        }
+                        else
+                        {
+                            <span class="sbadge sb-upcoming">↗ Bekliyor</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="act-btns">
+                            <a asp-area="Admin" asp-controller="Fixture" asp-action="UpdateFixture" asp-route-id="@fixture.FixtureId" class="act-btn edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-area="Admin" asp-controller="Fixture" asp-action="DeleteFixture" asp-route-id="@fixture.FixtureId" class="act-btn del">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
